@@ -1,6 +1,9 @@
 # Inputs and Decoding
 
-> For your first decode, see [Getting Started](Getting-Started). Bridge setup is in
+> For your first decode, see [Getting Started](Getting-Started). Detailed
+> operating instructions are in the
+> [user guide](https://github.com/ilazim/DSDWeb/blob/main/docs/guide/README.md).
+> Bridge setup is in
 > [`bridge/README.md`](https://github.com/ilazim/DSDWeb/blob/main/bridge/README.md).
 
 ## Input sources

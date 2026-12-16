@@ -11,8 +11,9 @@ Try it at <https://dsdweb.lazim99.workers.dev>. No account is needed: the app
 works without one and keeps its data in the browser. Decryption keys and
 recordings never leave the device.
 
-> **New here?** Start with [Getting Started](Getting-Started). See the
-> [repository README](https://github.com/ilazim/DSDWeb/blob/main/README.md)
+> **New here?** Start with [Getting Started](Getting-Started) and the
+> [user guide](https://github.com/ilazim/DSDWeb/blob/main/docs/guide/README.md).
+> See the [repository README](https://github.com/ilazim/DSDWeb/blob/main/README.md)
 > for project documentation.
 
 ## At a glance

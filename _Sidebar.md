@@ -10,5 +10,6 @@
 
 - [Repository](https://github.com/ilazim/DSDWeb)
 - [README](https://github.com/ilazim/DSDWeb/blob/main/README.md)
+- [User guide](https://github.com/ilazim/DSDWeb/blob/main/docs/guide/README.md)
 - [Issues](https://github.com/ilazim/DSDWeb/issues)
 - [Live app](https://dsdweb.lazim99.workers.dev)

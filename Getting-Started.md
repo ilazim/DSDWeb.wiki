@@ -1,6 +1,8 @@
 # Getting Started
 
-> For more project documentation, see the
+> The full step-by-step guide is the
+> [user guide](https://github.com/ilazim/DSDWeb/blob/main/docs/guide/README.md)
+> in the repository. For more project documentation, see the
 > [repository README](https://github.com/ilazim/DSDWeb/blob/main/README.md).
 
 ## Before you start
