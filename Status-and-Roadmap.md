@@ -42,11 +42,10 @@ phones, and recovery from a physical USB fault still need verification.
 
 - [Simultaneous in-span trunking (#34)](https://github.com/ilazim/DSDWeb/issues/34)
   and [per-client talkgroup selection (#53)](https://github.com/ilazim/DSDWeb/issues/53)
-  are being developed together. Chrome and Edge fixture testing on an
-  earlier combined checkout verified separate audio and call data for two
-  listeners with overlapping calls. The integration [PR #94](https://github.com/ilazim/DSDWeb/pull/94)
-  targets only `multi-decoder` and is still open. Neither site has these
-  features; physical receiver validation is pending.
+  were integrated in [PR #94](https://github.com/ilazim/DSDWeb/pull/94), which
+  passed CI and merged into `multi-decoder`. Chrome and Edge fixture tests
+  verified separate audio and call data for two listeners during overlapping
+  calls. These features are undeployed and still need on-air validation.
 - TURN relay is deferred. See the [remote access roadmap](https://github.com/ilazim/DSDWeb/blob/main/docs/remote-access.md#milestones)
   and [issues](https://github.com/ilazim/DSDWeb/issues) for later work,
   including native clients, a headless host and wider browser support.
