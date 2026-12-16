@@ -1,50 +1,52 @@
 # Status, Preview and Planned Features
 
-This page keeps three things separate: what is deployed, what is preview-only,
-and what is planned. The canonical status and roadmap live in the repository
-[README](https://github.com/ilazim/DSDWeb/blob/main/README.md#roadmap) — if
-this page and the README ever disagree, the README wins.
+See the repository's [production README](https://github.com/ilazim/DSDWeb/blob/main/README.md#what-works-by-branch)
+and [preview README](https://github.com/ilazim/DSDWeb/blob/remote-access/README.md#try-the-preview)
+for detailed feature lists.
 
-## Deployed on `main`
+## Production (`main`)
 
-- dsd-neo compiled to WebAssembly, running in a browser worker: Auto, P25
-  Phase 1/2, DMR, NXDN48/96, D-STAR, YSF, dPMR, M17, EDACS, ProVoice and
-  TETRA (I/Q only) presets.
-- Inputs: WAV file, I/Q replay, microphone, RTL-SDR over WebUSB, and the
-  local network bridge — see [Inputs and Decoding](Inputs-and-Decoding).
-- Monitor with system/site readout, calls, logs, spectrum/waterfall and
-  signal-quality views, themes, and trunk following with channel maps,
-  talkgroup lists and in-band follow.
-- Heard tab (systems, talkgroups and radio IDs heard, with clear/encrypted/
-  mixed flags), a position map, local WAV recordings, and device-only key
-  profiles.
-- The live site is <https://dsdweb.lazim99.workers.dev> (desktop Chrome or
-  Edge; Windows 10/11 is the first target). Merges to `main` that pass the
-  checks deploy automatically.
+<https://dsdweb.inteser.xyz/> runs the browser decoder with all five
+[input sources](Inputs-and-Decoding), local Monitor plots, trunk following,
+WAV recordings and device-only key profiles. Replay was verified on the
+production address in Chrome and Edge.
 
-## Built in, but not enabled on the live site
+The **Heard** tab and five newer dark themes (including the Graphite default
+for System dark) are on production only. Hosted sign-in, sync and receiver
+sharing are unavailable on production.
 
-Optional account sign-in and sync of channel maps and talkgroup lists is
-built into the code but **not yet enabled on the live site**. The app works
-without an account either way — see
-[Accounts, Keys and Privacy](Accounts-Keys-and-Privacy).
+## Hosted preview (`remote-access`)
 
-## Preview only
+<https://dsdweb-preview.lazim99.workers.dev> includes the core decoder and the
+following preview features:
 
-A preview build of the `remote-access` branch is available at
-<https://dsdweb-preview.lazim99.workers.dev>. See the
-[preview branch README](https://github.com/ilazim/DSDWeb/blob/remote-access/README.md)
-for current receiver-sharing features and test status.
+- **Share** and **Remote** with [one-invite internet and offline LAN pairing](Sharing-a-Receiver)
+  ([#89](https://github.com/ilazim/DSDWeb/pull/89)), host-enforced roles,
+  revocation, persistent bans, audit and control locks. Optional email
+  sign-in and sync are enabled here.
+- Role-gated remote controls, live data and audio, history, alerts, bandwidth
+  modes and listener delay. Permitted clients can see remote waterfall,
+  constellation and eye plots, see host-managed radio names, and browse,
+  play or download host recordings.
+- Multiple shared receivers, a host dashboard with receiver health and Wake
+  Lock, recovery after USB faults, and a remote-only view on mobile browsers.
 
-## Planned, not deployed
+An earlier hosted Chrome fixture test covered internet sharing, Listener
+permissions and revocation. For #89, the actual HTTPS bridge passed a
+single-machine offline pairing and revocation test with outside-network
+requests blocked.
+Two-device offline LAN testing, live RF and wider internet testing, real
+phones, and recovery from a physical USB fault still need verification.
 
-- **Sharing a receiver with other users (remote access).** Planned and
-  described as a roadmap in
-  [`docs/remote-access.md`](https://github.com/ilazim/DSDWeb/blob/main/docs/remote-access.md),
-   on `main`. It is not part of the production app today.
-- **More platforms and browsers.** macOS, Linux, Android, Firefox and Safari
-  come later; the first target is Windows 10/11 with desktop Chrome or Edge.
-- Further planned work is tracked in the
-  [README roadmap](https://github.com/ilazim/DSDWeb/blob/main/README.md#roadmap)
-  and in [issues](https://github.com/ilazim/DSDWeb/issues). Check there for
-  current priorities instead of relying on older summaries.
+## In development
+
+- [Simultaneous in-span trunking (#34)](https://github.com/ilazim/DSDWeb/issues/34)
+  and [per-client talkgroup selection (#53)](https://github.com/ilazim/DSDWeb/issues/53)
+  are being developed together. Chrome and Edge fixture testing on an
+  earlier combined checkout verified separate audio and call data for two
+  listeners with overlapping calls. The integration [PR #94](https://github.com/ilazim/DSDWeb/pull/94)
+  targets only `multi-decoder` and is still open. Neither site has these
+  features; physical receiver validation is pending.
+- TURN relay is deferred. See the [remote access roadmap](https://github.com/ilazim/DSDWeb/blob/main/docs/remote-access.md#milestones)
+  and [issues](https://github.com/ilazim/DSDWeb/issues) for later work,
+  including native clients, a headless host and wider browser support.
