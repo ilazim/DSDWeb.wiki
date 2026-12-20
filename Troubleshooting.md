@@ -16,9 +16,9 @@ cross-origin-isolated pages.
 
 ## "Unsupported browser" / live input is unavailable
 
-Use desktop Chrome or Edge for local decoding; Windows 10/11 is the first
-target. The preview has a remote-only mobile view; see
-[Sharing a Receiver](Sharing-a-Receiver) and its [test status](Status-and-Roadmap).
+Use desktop Chrome or Edge for local decoding; Windows 10/11 is the primary
+target. A phone opens the [Remote client](Sharing-a-Receiver#joining-from-either-kind-of-invite)
+for joining an existing receiver.
 
 - **RTL-SDR:** needs WebUSB. Use Chrome/Edge, choose or request the device
   from the Source panel device list (already-granted devices are listed), and
@@ -62,13 +62,17 @@ disabled for WAV and microphone inputs in the Source panel.
 
 ## A receiver invite doesn't connect
 
-- Ask the host to confirm sharing is on and the invite is still valid. If
-  it has expired or run out of uses, ask for a new invite.
-- For an offline LAN invite, check that both browsers can reach and trust
-  the HTTPS pairing bridge and the host still sees **LAN bridge ready**.
-- Internet sharing needs a direct WebRTC connection. If it cannot connect
-  across your networks, TURN relay is not yet available. See
-  [Sharing a Receiver](Sharing-a-Receiver).
+- Ask the host to confirm sharing is on. If you're joining for the first
+  time and the invite has expired or run out of uses, ask for a new invite.
+- **Across different networks:** plan for at least one peer with a publicly
+  reachable IP. That doesn't guarantee a direct WebRTC connection. When
+  neither peer is reachable (for example behind restrictive NAT or carrier-grade
+  NAT), internet sharing isn't reliable. Production has no TURN relay (coturn).
+  See [internet invite setup and limits](Sharing-a-Receiver#over-the-internet).
+- **Offline LAN:** both devices must load the app locally, be able to reach
+  each other, and trust the HTTPS pairing bridge. Check that the host still
+  sees **LAN bridge ready**. No public IP is needed. See the
+  [offline LAN steps](Sharing-a-Receiver#on-a-lan-without-internet).
 
 ## Keys and recordings seem to be gone
 
@@ -78,11 +82,11 @@ be recovered with its passphrase — there is no recovery if it is lost. Keys
 and recordings do not sync to an account. See
 [Accounts, Keys and Privacy](Accounts-Keys-and-Privacy).
 
-## Sign-in is not offered on the live site
+## Sign-in is missing
 
-Sign-in is available on the preview only. You can decode without an account,
-and invite recipients can stay signed out. See
-[Accounts, Keys and Privacy](Accounts-Keys-and-Privacy).
+Sign-in appears only in deployments that enable it. You can decode, host
+a shared receiver or join from an invite without an account. See
+[optional sign-in and sync](Accounts-Keys-and-Privacy#optional-accounts-and-sync).
 
 ## Still stuck?
 

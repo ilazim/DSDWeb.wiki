@@ -2,19 +2,21 @@
 
 ## Working without an account
 
-You can decode without an account. Channel maps, talkgroup lists, recordings
-and key profiles are stored in the browser, per site origin. Production and
-preview use separate storage. Browser data does not follow a change of address;
-export lists and keys or download recordings if you need to keep them.
-Clearing a site's data removes its local library, recordings and keys.
+You can decode and [share or join a receiver](Sharing-a-Receiver) without
+an account. Channel maps, talkgroup lists, recordings and key profiles are
+stored in the browser, per site origin. Production, preview and a locally
+served app have separate browser storage. Export lists and keys or download
+recordings if you need to move them. Clearing a site's data removes its local
+library, recordings and keys.
 
 ## Optional accounts and sync
 
-The [hosted preview](https://dsdweb-preview.lazim99.workers.dev) offers email
-sign-in and can sync channel maps, talkgroup lists and theme preference.
-Production has sign-in disabled. On the preview, sign-in is required for the
-host to share over the internet; invite recipients and offline LAN hosts can
-stay signed out. See [Sharing a Receiver](Sharing-a-Receiver).
+Where the deployment offers email sign-in, you can opt into syncing channel
+maps, talkgroup lists and theme preference. The
+[account deployment setting](https://github.com/ilazim/DSDWeb/blob/main/apps/web/DEPLOY.md#cloudflare-workers-current-host)
+is independent of receiver sharing. An internet invite uses the hosted
+signaling backend even when both devices are signed out. Audio and radio data
+travel directly between the browsers over WebRTC.
 
 If you self-host the account backend, follow the repository's
 [`supabase/README.md`](https://github.com/ilazim/DSDWeb/blob/main/supabase/README.md)
@@ -35,10 +37,11 @@ in a browser build.
 ## Recordings
 
 The **Recordings** tab plays and downloads WAV files from browser storage.
-Recordings do not sync to an account. On the preview, the host can give a
-remote client permission to browse, play or download host recordings, or to
-record received audio locally. The host's role settings also govern access to
-decrypted audio.
+Recordings do not sync to an account. The host can give a remote client
+permission to browse, play or download eligible host recordings, or to
+record received audio locally. The host's role settings also govern access
+to decrypted audio. See
+[host recording permissions and limits](https://github.com/ilazim/DSDWeb/blob/main/docs/remote-access.md#what-is-streamed).
 
 ## When reporting problems
 

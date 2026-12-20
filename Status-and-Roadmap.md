@@ -1,51 +1,49 @@
-# Status, Preview and Planned Features
+# Production, Preview and Known Limits
 
-See the repository's [production README](https://github.com/ilazim/DSDWeb/blob/main/README.md#what-works-by-branch)
-and [preview README](https://github.com/ilazim/DSDWeb/blob/remote-access/README.md#try-the-preview)
-for detailed feature lists.
+## Production
 
-## Production (`main`)
+[The production app](https://dsdweb.inteser.xyz/) runs the `main` release.
+[Release #122](https://github.com/ilazim/DSDWeb/pull/122) brought receiver
+sharing to production alongside Heard, themes and the responsive desktop
+layout. See the [production feature list](https://github.com/ilazim/DSDWeb/blob/main/README.md#what-works).
 
-<https://dsdweb.inteser.xyz/> runs the browser decoder with all five
-[input sources](Inputs-and-Decoding), local Monitor plots, trunk following,
-WAV recordings and device-only key profiles. Replay was verified on the
-production address in Chrome and Edge.
+- **Monitor** has all five [input sources](Inputs-and-Decoding), signal plots,
+  trunking and local WAV recordings. **Heard** lists systems, talkgroups and
+  radio IDs. Graphite is the default theme for System dark.
+- **Share** and **Remote** support account-free, [role-based internet and
+  offline LAN invitations](Sharing-a-Receiver). Mobile opens the Remote
+  client view. Optional sign-in and sync are controlled separately by the
+  [deployment settings](https://github.com/ilazim/DSDWeb/blob/main/apps/web/DEPLOY.md#cloudflare-workers-current-host).
 
-The **Heard** tab and five newer dark themes (including the Graphite default
-for System dark) are on production only. Hosted sign-in, sync and receiver
-sharing are unavailable on production.
+## Hosted preview
 
-## Hosted preview (`remote-access`)
+[The separate preview app](https://dsdweb-preview.lazim99.workers.dev/) runs
+the `remote-access` branch and is used for release testing.
 
-<https://dsdweb-preview.lazim99.workers.dev> includes the core decoder and the
-following preview features:
+## What was verified
 
-- **Share** and **Remote** with [one-invite internet and offline LAN pairing](Sharing-a-Receiver)
-  ([#89](https://github.com/ilazim/DSDWeb/pull/89)), host-enforced roles,
-  revocation, persistent bans, audit and control locks. Optional email
-  sign-in and sync are enabled here.
-- Role-gated remote controls, live data and audio, history, alerts, bandwidth
-  modes and listener delay. Permitted clients can see remote waterfall,
-  constellation and eye plots, see host-managed radio names, and browse,
-  play or download host recordings.
-- Multiple shared receivers, a host dashboard with receiver health and Wake
-  Lock, recovery after USB faults, and a remote-only view on mobile browsers.
+- **Browser replay and pairing:** P25 replay was verified on the production
+  address in Chrome and Edge. Release verification also covered account-free
+  invite pairing and revocation with replay, and LAN pairing between a phone
+  and a computer.
+- **Live DMR:** [#34](https://github.com/ilazim/DSDWeb/issues/34) verified that
+  the control channel continued decoding during voice calls at a fixed tuner
+  center. [#53](https://github.com/ilazim/DSDWeb/issues/53) verified that each
+  of two account-free listeners with disjoint talkgroup permissions received
+  audio for its own allowed talkgroup only.
+- **Synthetic replay:** overlapping calls on distinct carriers and listener
+  filtering through a reconnect were verified separately with test fixtures.
 
-An earlier hosted Chrome fixture test covered internet sharing, Listener
-permissions and revocation. For #89, the actual HTTPS bridge passed a
-single-machine offline pairing and revocation test with outside-network
-requests blocked.
-Two-device offline LAN testing, live RF and wider internet testing, real
-phones, and recovery from a physical USB fault still need verification.
+## Known limits
 
-## In development
+- **Internet sharing:** across different networks, plan for at least one
+  peer with a publicly reachable IP address. This doesn't guarantee a direct
+  connection; sharing isn't reliable when neither peer is reachable, for
+  example behind restrictive NAT or carrier-grade NAT. TURN relay (coturn)
+  has not shipped. See the [direct WebRTC limitation](https://github.com/ilazim/DSDWeb/issues/116).
+  [Offline LAN pairing](Sharing-a-Receiver#on-a-lan-without-internet) has no
+  public-IP requirement.
+- **Live P25:** in-span voice following has yet to be verified on air.
 
-- [Simultaneous in-span trunking (#34)](https://github.com/ilazim/DSDWeb/issues/34)
-  and [per-client talkgroup selection (#53)](https://github.com/ilazim/DSDWeb/issues/53)
-  were integrated in [PR #94](https://github.com/ilazim/DSDWeb/pull/94), which
-  passed CI and merged into `multi-decoder`. Chrome and Edge fixture tests
-  verified separate audio and call data for two listeners during overlapping
-  calls. These features are undeployed and still need on-air validation.
-- TURN relay is deferred. See the [remote access roadmap](https://github.com/ilazim/DSDWeb/blob/main/docs/remote-access.md#milestones)
-  and [issues](https://github.com/ilazim/DSDWeb/issues) for later work,
-  including native clients, a headless host and wider browser support.
+See the [project issue tracker](https://github.com/ilazim/DSDWeb/issues) for
+open work and known problems.

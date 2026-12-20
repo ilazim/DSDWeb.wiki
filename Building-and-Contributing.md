@@ -8,13 +8,16 @@
 - [Repository and engine workflow](https://github.com/ilazim/DSDWeb/blob/main/AGENTS.md)
   covers the layout, worker API, submodules and dsd-neo patch series.
 - [Local bridge](https://github.com/ilazim/DSDWeb/blob/main/bridge/README.md)
-  covers the Go bridge and its input modes.
+  covers the Go bridge, its input modes and offline LAN hosting.
 
 ## Hosting
 
-The app is static. See [Deployment and hosting](https://github.com/ilazim/DSDWeb/blob/main/apps/web/DEPLOY.md)
-for the required COOP/COEP headers and [account setup](https://github.com/ilazim/DSDWeb/blob/main/supabase/README.md)
-if you want to enable accounts on a self-hosted build.
+See [deployment and hosting](https://github.com/ilazim/DSDWeb/blob/main/apps/web/DEPLOY.md)
+for the required COOP/COEP headers and production build settings. For a
+self-hosted build, [internet signaling setup](https://github.com/ilazim/DSDWeb/blob/main/supabase/README.md#remote-access-internet-mode)
+is separate from [optional account setup](https://github.com/ilazim/DSDWeb/blob/main/supabase/README.md).
+A local-only build can use the
+[HTTPS bridge to serve assets and pair offline](https://github.com/ilazim/DSDWeb/blob/main/bridge/README.md#one-step-lan-invites).
 
 ## Reporting issues and contributing
 
