@@ -11,8 +11,11 @@ nor the recipient needs an account in either sharing mode.
 reachable IP address.** A public IP alone doesn't guarantee a connection.
 WebRTC can sometimes find a direct route through NAT with STUN, but when
 neither peer is reachable, such as behind restrictive NAT or carrier-grade
-NAT, sharing isn't reliable. Production has no TURN relay (coturn). See the
-[known routing limitation](https://github.com/ilazim/DSDWeb/issues/116).
+NAT, sharing isn't reliable. Production has no TURN relay (coturn). The
+separate preview can also offer optional TURN candidates to operator-approved
+receivers alongside direct candidates, preferring a direct pair when
+available; see the [preview relay notes](https://github.com/ilazim/DSDWeb/blob/main/docs/remote-access.md#relay-turn-on-a-dedicated-vm)
+and the [known routing limitation](https://github.com/ilazim/DSDWeb/issues/116).
 
 1. In **Share → Invite link or key**, enter a name and select
    **Register this receiver** the first time. Keep using that browser profile
@@ -42,13 +45,17 @@ be able to reach the bridge and each other on the local network.
 
 Open the link, scan the QR code, or paste the invite key or link into
 **Connect with an invite** in **Remote**. The connection starts automatically.
-On mobile the app opens directly in the **Remote client** view. No sign-in,
-host approval or return pairing code is needed. If **Enable audio** appears
-after connecting, select it to start playback.
+On mobile the app opens directly in the **Remote client** view, with **Live**
+open by default; the other tabs shown depend on the role and bandwidth mode.
+No sign-in, host approval or return pairing code is needed. If **Enable audio**
+appears after connecting, select it to start playback.
 
-Both modes send radio data and audio directly between the browsers over
-WebRTC. Internet invitations use hosted signaling, and offline invitations
-use the bridge to exchange connection details.
+Both modes send radio data and audio over encrypted WebRTC between the
+browsers. Production uses direct paths only; the preview can also offer
+optional TURN relay candidates alongside direct candidates for
+operator-approved receivers, preferring a direct pair when available. Internet
+invitations use hosted signaling, and offline invitations use the bridge to
+exchange connection details.
 
 ## Roles, talkgroups and revocation
 
@@ -58,12 +65,15 @@ gets live data and plots without audio. For the full list, see
 [host-enforced permissions](https://github.com/ilazim/DSDWeb/blob/main/docs/remote-access.md#permissions).
 
 When connected, use **Talkgroups → Receive → Selected only**, add groups,
-then select **Apply receive preferences**. On mobile, **Talkgroups** is
-under **Controls**. A selection cannot grant access outside the role.
+then select **Apply receive preferences**. On mobile, **Receive preferences**
+is in **Listen**; **Controls** holds permitted receiver controls. A selection
+cannot grant access outside the role.
 
 To invalidate an invite and disconnect sessions using it, select **Revoke**
 under **Issued invites** (internet) or **Open invites** (LAN) in **Share**.
 For a single internet client, use **Invite devices → Revoke**.
 
+For detailed controls, lists and new features, see the maintained
+[operating guide](https://github.com/ilazim/DSDWeb/blob/main/docs/guide/README.md).
 See [invite troubleshooting](Troubleshooting#a-receiver-invite-doesnt-connect)
 and [release verification](Status-and-Roadmap#what-was-verified).

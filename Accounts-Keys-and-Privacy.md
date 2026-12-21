@@ -16,7 +16,10 @@ maps, talkgroup lists and theme preference. The
 [account deployment setting](https://github.com/ilazim/DSDWeb/blob/main/apps/web/DEPLOY.md#cloudflare-workers-current-host)
 is independent of receiver sharing. An internet invite uses the hosted
 signaling backend even when both devices are signed out. Audio and radio data
-travel directly between the browsers over WebRTC.
+travel over encrypted WebRTC between the browsers. Production uses direct
+paths only; the preview can also offer optional TURN relay candidates for
+operator-approved receivers alongside direct candidates, preferring a direct
+pair when available.
 
 If you self-host the account backend, follow the repository's
 [`supabase/README.md`](https://github.com/ilazim/DSDWeb/blob/main/supabase/README.md)
