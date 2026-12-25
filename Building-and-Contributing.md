@@ -2,7 +2,7 @@
 
 ## Build and test
 
-- [Build and test](https://github.com/ilazim/DSDWeb/blob/main/README.md#build-and-test)
+- [Repository README and build commands](https://github.com/ilazim/DSDWeb/blob/main/README.md)
   covers the Windows and Linux toolchains and test commands. Use Node 24,
   CMake, Ninja, Git and the Emscripten version in `tools/emsdk-version`.
 - [Repository and engine workflow](https://github.com/ilazim/DSDWeb/blob/main/AGENTS.md)

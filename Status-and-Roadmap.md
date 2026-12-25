@@ -16,7 +16,7 @@ Maintained guides: [operating guide](https://github.com/ilazim/DSDWeb/blob/main/
 [Trunking and lists](https://github.com/ilazim/DSDWeb/blob/main/docs/guide/TRUNKING_AND_LISTS.md) ·
 [Quick start and mobile Remote](https://github.com/ilazim/DSDWeb/blob/main/docs/guide/QUICK_START.md) ·
 [Troubleshooting and browser support](https://github.com/ilazim/DSDWeb/blob/main/docs/guide/TROUBLESHOOTING.md) ·
-[production feature list](https://github.com/ilazim/DSDWeb/blob/main/README.md#what-works).
+[production overview](https://github.com/ilazim/DSDWeb/blob/main/README.md).
 
 - **Monitor** has all five [input sources](Inputs-and-Decoding), signal plots,
   trunking and local WAV recordings. **Heard** lists systems, talkgroups and
@@ -58,11 +58,8 @@ The only published APK is [DSDWeb Remote 0.3.0](https://github.com/ilazim/DSDWeb
 - **Preview offline LAN:** same-subnet HTTPS bridge sharing, direct audio
   playback, saved-access reconnect and revocation passed
   ([#116 comment](https://github.com/ilazim/DSDWeb/issues/116#issuecomment-7896756682)).
-- **Preview TURN transport vs browser acceptance:** an independent external
-  TURN transport test passed; routed/off-site browser relay selection, playback, saved reconnect and revocation remain
-  pending ([#116](https://github.com/ilazim/DSDWeb/issues/116);
-  [#129](https://github.com/ilazim/DSDWeb/issues/129)).
-- **Native Android:** the 0.3.0 release reports unit/build checks and Android API 35 emulator playback, reconnect and revocation. It tested internet signaling against a local mailbox. 0.4.0 has separate emulator fixture checks. Neither establishes public internet media on the app or extended physical handset and locked-screen acceptance.
+- **Preview TURN transport vs browser acceptance:** independent off-site browsers selected relay pairs over UDP and TLS. An initial preview test also verified saved reconnect and revocation, but did not verify audible replay. Full end-to-end browser acceptance is still open ([#116](https://github.com/ilazim/DSDWeb/issues/116)); reaching the self-hosted relay from its local network is tracked separately ([#129](https://github.com/ilazim/DSDWeb/issues/129)).
+- **Native Android:** the 0.3.0 release reports unit/build checks and Android API 35 emulator playback, reconnect and revocation. It tested internet signaling against a local mailbox. In addition to 0.4.0 emulator checks, the maintainer reports successful handset pairing and upgrade, background playback and recovery, and Internet playback with a publicly reachable host. TURN playback and live RTL-SDR controls still need native testing.
 - **Public build evidence:** successful deploy runs inspected for [`main` at `d5652f5`](https://github.com/ilazim/DSDWeb/actions/runs/51843667127) and [`remote-access` at `d36fe3e`](https://github.com/ilazim/DSDWeb/actions/runs/51843666556). The evidence above describes specific tests and their scope. A newer change on a branch is not necessarily deployed; see the [production workflow](https://github.com/ilazim/DSDWeb/actions/workflows/ci.yml?query=branch%3Amain) for subsequent deployments.
 
 ## Known limits
