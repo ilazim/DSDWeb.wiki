@@ -11,7 +11,7 @@ The Source panel offers five inputs:
 | Input | Needs | Notes |
 | --- | --- | --- |
 | **WAV file** | A `.wav` recording of the digital signal | Use discriminator audio, for example. WAV replay decodes as fast as possible. |
-| **I/Q replay** | A data file **and** its JSON sidecar | Both files are required. TETRA is only available with I/Q-capable inputs. |
+| **I/Q replay** | A data file **and** its JSON sidecar | Use matching files. The web app paces I/Q replay in real time. |
 | **Microphone** | Microphone/line-in permission on a secure, cross-origin-isolated page | Pick a device in the Source panel; there is a polarity (inverted) control. |
 | **RTL-SDR** | Desktop Chrome or Edge with WebUSB, on a cross-origin-isolated page | Frequency, gain, PPM (including automatic correction), bias tee and sample rate. Set the sample rate before starting. |
 | **Network bridge** | The local `dsdweb-bridge` program running with its upstream receiver | Start the source first, then enter the printed URL and input pairing token. |
@@ -32,14 +32,20 @@ time. Set the upstream address when starting the bridge. See the
 Use the separate [HTTPS pairing bridge mode](Sharing-a-Receiver#on-a-lan-without-internet)
 to share a receiver on a LAN without internet.
 
+### Set up a live source
+
+- **RTL-SDR:** plug in and authorize the dongle in **Source** with Chrome or Edge. Pick the device, tune to the intended channel, pick the mode, and select **Connect**. Start with automatic gain if you're unsure. If the frequency is offset, check PPM correction. Set sample rate before connecting; it affects the usable tuner span and the amount of data to process. Use bias tee only if your connected hardware calls for it. If the dongle is busy, close other tuner software and check the [USB troubleshooting steps](Troubleshooting#unsupported-browser--live-input-is-unavailable).
+- **Microphone or line-in:** choose the physical or virtual device receiving the demodulated digital audio. Tune the upstream radio first, use discriminator audio without effects or de-emphasis, and check the input meter. If the meter is silent, check routing and permission; if it clips, lower input gain. The polarity control is useful for equipment with inverted audio. Choose a mode and select **Connect**.
+- **Network bridge:** start the upstream first, then the matching bridge mode. Copy the address and input pairing token printed by the bridge into **Source → Network bridge**. For `rtl_tcp`, set the initial frequency in DSDWeb; for PCM, tune the upstream receiver first. See [bridge setup](https://github.com/ilazim/DSDWeb/blob/main/bridge/README.md#start-a-source) and [connection symptoms](Troubleshooting#network-bridge-input-problems).
+
 ## Decode modes
 
 Modes in the Source panel: **Auto**, P25 Phase 1, P25 Phase 2, DMR, NXDN48,
 NXDN96, D-STAR, YSF, dPMR, M17, EDACS, ProVoice, and TETRA. TETRA needs an
-I/Q-capable input (I/Q replay, RTL-SDR or bridge) and is disabled for WAV and
+I/Q-capable input (I/Q replay, RTL-SDR or an `rtl_tcp` bridge) and is disabled for WAV and
 microphone inputs.
 
-Start a fresh session when you change the decode mode.
+Start a fresh session when you change the decode mode. Choose the specific preset when the signal is known; **Auto** is a starting point for an unknown signal. A voice preset alone doesn't make a system trunk-followable, decode encrypted traffic, or recover audio from a weak signal. Trunk following needs a tunable live source and the appropriate system setup. [Check tested combinations and limits](Status-and-Roadmap#what-was-verified).
 
 ## Trunking
 
@@ -62,10 +68,12 @@ decoder stays on control while other decoders follow voice grants inside the
 captured span. This mode does not follow grants outside that span. See the
 [live DMR, synthetic overlap and P25 verification status](Status-and-Roadmap#what-was-verified).
 
+For setup from control channel through grant and voice, see [Trunking, Lists and Heard](Trunking-Lists-and-Heard).
+
 ## Audio and recordings
 
 Decoded voice plays through the browser audio output, with volume and mute in
 the Audio panel. Decoded calls can be recorded as WAV files in browser
 storage, then played back or downloaded from **Recordings**. A host can also
 share eligible recordings with permitted Remote clients. See
-[recording storage and sharing](Accounts-Keys-and-Privacy#recordings).
+[replay, playback and recording controls](Audio-and-Recordings) and [recording storage and sharing](Accounts-Keys-and-Privacy#recordings).

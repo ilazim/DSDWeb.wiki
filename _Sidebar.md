@@ -1,12 +1,28 @@
 - [Open the production app](https://dsdweb.inteser.xyz/)
-- [Home](Home)
-- [Getting Started: first decode](Getting-Started#your-first-decode-iq-replay)
+- [Wiki home](Home)
+
+**Decode and operate**
+
+- [Getting Started](Getting-Started)
 - [Inputs and Decoding](Inputs-and-Decoding)
+- [Operating the Monitor](Operating-the-Monitor)
+- [Audio and Recordings](Audio-and-Recordings)
+- [Trunking, Lists and Heard](Trunking-Lists-and-Heard)
+
+**Share and listen remotely**
+
 - [Sharing a Receiver](Sharing-a-Receiver)
-- [Troubleshooting](Troubleshooting)
+- [Offline LAN setup](Sharing-a-Receiver#on-a-lan-without-internet)
+- [Mobile and Android](Mobile-and-Android)
+
+**Reference and support**
+
 - [Accounts, Keys and Privacy](Accounts-Keys-and-Privacy)
-- [Production status and known limits](Status-and-Roadmap)
+- [Troubleshooting](Troubleshooting)
+- [Production, Preview and Known Limits](Status-and-Roadmap)
+- [Glossary](Glossary)
 - [Building and Contributing](Building-and-Contributing)
+- [Credits and Dependencies](Credits-and-Dependencies)
 
 ---
 

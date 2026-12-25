@@ -1,5 +1,7 @@
 # Production, Preview and Known Limits
 
+Snapshot checked 26 December 2026. This page distinguishes public web deployments, the native APK release and development work. See [build and release resources](Building-and-Contributing) for source and setup.
+
 ## Production
 
 [The production app](https://dsdweb.inteser.xyz/) runs the `main` release.
@@ -21,8 +23,7 @@ Maintained guides: [operating guide](https://github.com/ilazim/DSDWeb/blob/main/
   radio IDs. Graphite is the default theme for System dark.
 - **Share** and **Remote** support account-free, [role-based internet and
   offline LAN invitations](Sharing-a-Receiver). Mobile opens the Remote
-  client view with **Live** first. Production has no TURN relay. Optional
-  sign-in and sync are controlled separately by the [deployment settings](https://github.com/ilazim/DSDWeb/blob/main/apps/web/DEPLOY.md#cloudflare-workers-current-host).
+  client view with **Live** first. Production has no TURN relay and has sign-in disabled. Receiver sharing works independently of [optional account sync](Accounts-Keys-and-Privacy#optional-accounts-and-sync).
 
 ## Hosted preview
 
@@ -33,6 +34,12 @@ features such as Heard, the expanded themes, in-app group list creation, Heard
 workbook export and the redesigned mobile Remote are not on that branch. See
 the preview [README](https://github.com/ilazim/DSDWeb/blob/remote-access/README.md)
 and [remote-access notes](https://github.com/ilazim/DSDWeb/blob/remote-access/docs/remote-access.md).
+
+Both public deployments still offer separate internet and offline LAN invites. Unified routing from a single invite is opt-in preview branch code; the public preview has it disabled and rollout is gated on routed/off-site browser acceptance.
+
+## Native Android release
+
+The only published APK is [DSDWeb Remote 0.3.0](https://github.com/ilazim/DSDWeb/releases/tag/android-v0.3.0-preview), a debug prerelease for Android 8+. It is a receiver client, separate from mobile web. Version 0.4.0 is merged on `remote-access` ([#135](https://github.com/ilazim/DSDWeb/pull/135)) and has no published APK. Follow the [mobile guide](Mobile-and-Android) for the released version.
 
 ## What was verified
 
@@ -52,9 +59,11 @@ and [remote-access notes](https://github.com/ilazim/DSDWeb/blob/remote-access/do
   playback, saved-access reconnect and revocation passed
   ([#116 comment](https://github.com/ilazim/DSDWeb/issues/116#issuecomment-7896756682)).
 - **Preview TURN transport vs browser acceptance:** an independent external
-  TURN transport test passed; routed/off-site browser acceptance remains
+  TURN transport test passed; routed/off-site browser relay selection, playback, saved reconnect and revocation remain
   pending ([#116](https://github.com/ilazim/DSDWeb/issues/116);
   [#129](https://github.com/ilazim/DSDWeb/issues/129)).
+- **Native Android:** the 0.3.0 release reports unit/build checks and Android API 35 emulator playback, reconnect and revocation. It tested internet signaling against a local mailbox. 0.4.0 has separate emulator fixture checks. Neither establishes public internet media on the app or extended physical handset and locked-screen acceptance.
+- **Public build evidence:** successful deploy runs inspected for [`main` at `d5652f5`](https://github.com/ilazim/DSDWeb/actions/runs/51843667127) and [`remote-access` at `d36fe3e`](https://github.com/ilazim/DSDWeb/actions/runs/51843666556). The evidence above describes specific tests and their scope. A newer change on a branch is not necessarily deployed; see the [production workflow](https://github.com/ilazim/DSDWeb/actions/workflows/ci.yml?query=branch%3Amain) for subsequent deployments.
 
 ## Known limits
 
@@ -73,6 +82,7 @@ and [remote-access notes](https://github.com/ilazim/DSDWeb/blob/remote-access/do
   Firefox Listener fixture test are covered; Safari/WebKit end-to-end support,
   wider physical-device coverage and routed-network parity are not
   established. See the maintained [browser support guide](https://github.com/ilazim/DSDWeb/blob/main/docs/guide/TROUBLESHOOTING.md).
+- **Host reliability:** keep the web receiver visible, open and awake. A retry on the same authorized RTL-SDR requires an unambiguous device identity; physical unplug/replug and multi-radio acceptance are still open. No packaged headless receiver or installable PWA with offline startup is released. The [HTTPS pairing bridge](Sharing-a-Receiver#on-a-lan-without-internet) can serve the app on an offline LAN.
 
 See the [project issue tracker](https://github.com/ilazim/DSDWeb/issues) for
 open work and known problems.
